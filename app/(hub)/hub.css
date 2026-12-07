@@ -1,0 +1,306 @@
+/* Study Hub theme: L4S black + lime. Scoped to .hub so the welcome page and Timetable Studio are untouched. */
+.hub {
+  --hb: #0a0a0a;
+  --hs: #151515;
+  --hs2: #1e1e1e;
+  --hl: rgba(255, 255, 255, 0.09);
+  --ht: #f4f4f5;
+  --ht2: #a3a3ad;
+  --acc: #9aff01;
+  --acc-ink: #0a0a0a;
+  --acc-soft: rgba(154, 255, 1, 0.12);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.14);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  background: var(--hb);
+  color: var(--ht);
+  min-height: 100dvh;
+  font-family: var(--font-jakarta), var(--font-devanagari), system-ui, sans-serif;
+  color-scheme: dark;
+}
+.hub.light {
+  --hb: #f4f6ee;
+  --hs: #ffffff;
+  --hs2: #eef1e6;
+  --hl: rgba(0, 0, 0, 0.1);
+  --ht: #10120c;
+  --ht2: #565c4c;
+  --acc: #3d7000;
+  --acc-ink: #ffffff;
+  --acc-soft: rgba(92, 154, 0, 0.14);
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.12);
+  --bad: #b91c1c;
+  --bad-soft: rgba(185, 28, 28, 0.1);
+  --warn: #a16207;
+  --warn-soft: rgba(161, 98, 7, 0.12);
+  color-scheme: light;
+}
+
+.h-card {
+  background: var(--hs);
+  border: 1px solid var(--hl);
+  border-radius: 20px;
+  padding: 16px;
+}
+.h-card-2 {
+  background: var(--hs2);
+  border-radius: 14px;
+  padding: 12px;
+}
+.h-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--acc);
+  color: var(--acc-ink);
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s;
+  cursor: pointer;
+  user-select: none;
+}
+.h-btn:active {
+  transform: scale(0.96);
+}
+.h-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.h-btn.ghost {
+  background: var(--hs2);
+  color: var(--ht);
+  border: 1px solid var(--hl);
+}
+.h-btn.danger {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.h-btn.sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+  border-radius: 11px;
+}
+.h-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--hs2);
+  color: var(--ht2);
+  border: 1px solid var(--hl);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.h-chip.on {
+  background: var(--acc-soft);
+  color: var(--acc);
+  border-color: var(--acc);
+}
+.h-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--hs2);
+  border: 1px solid var(--hl);
+  color: var(--ht);
+  font-size: 1rem;
+  outline: none;
+}
+.h-input:focus-visible,
+.hub button:focus-visible,
+.hub a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.h-sub {
+  color: var(--ht2);
+  font-size: 0.85rem;
+}
+.h-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ht2);
+}
+.h-acc {
+  color: var(--acc);
+}
+.h-math {
+  font-family: var(--font-grotesk), var(--font-devanagari), ui-sans-serif, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.h-math sup {
+  font-size: 0.68em;
+  vertical-align: super;
+  line-height: 0;
+}
+.h-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.h-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* entrance + micro-interactions (transform and opacity only) */
+@keyframes h-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes h-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes h-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+@keyframes h-drift {
+  0% {
+    transform: translate(0, 0) rotate(-2deg);
+  }
+  25% {
+    transform: translate(var(--dx), calc(var(--dy) * -1)) rotate(2deg);
+  }
+  50% {
+    transform: translate(calc(var(--dx) * -0.6), var(--dy)) rotate(-1deg);
+  }
+  75% {
+    transform: translate(calc(var(--dx) * -1), calc(var(--dy) * -0.5)) rotate(3deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-2deg);
+  }
+}
+@keyframes h-fall {
+  from {
+    transform: translateY(-70px);
+  }
+  to {
+    transform: translateY(var(--fall, 300px));
+  }
+}
+@keyframes h-draw {
+  from {
+    stroke-dashoffset: 400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes h-confetti {
+  to {
+    transform: translate(var(--cx), var(--cy)) rotate(540deg);
+    opacity: 0;
+  }
+}
+.h-rise {
+  /* 'backwards' (not 'both'): once finished, no transform stays on the element, so fixed pop-ups inside it still fill the screen */
+  animation: h-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.h-pop {
+  animation: h-pop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.h-shake {
+  animation: h-shake 0.3s ease-in-out 2;
+}
+.h-drift {
+  animation: h-drift var(--dur, 7s) ease-in-out infinite;
+}
+.h-fig > :not(text):not(.d) {
+  stroke-dasharray: 400;
+  animation: h-draw 1.1s ease-out both;
+}
+.hub.calm *,
+.hub.calm *::before,
+.hub.calm *::after {
+  animation-duration: 0.001s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub *,
+  .hub *::before,
+  .hub *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}
+
+/* printable formula sheet */
+.h-print-only {
+  display: none;
+}
+@media print {
+  .hub {
+    background: #fff !important;
+    color: #000 !important;
+    --hs: #fff;
+    --hs2: #fff;
+    --ht: #000;
+    --ht2: #333;
+    --acc: #2f5a00;
+    --hl: #bbb;
+  }
+  .h-no-print {
+    display: none !important;
+  }
+  .h-print-only {
+    display: block;
+  }
+  .h-card {
+    break-inside: avoid;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .hub main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}
+@media print {
+  .h-detail {
+    display: block !important;
+  }
+}
