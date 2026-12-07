@@ -1,0 +1,6 @@
+# Netlify detects Next.js and sets up the server functions automatically (no plugin to install).
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
