@@ -47,8 +47,6 @@ export function blankProfile(name: string, lang: Lang = 'en', color = PROFILE_CO
     weekly: {},
     member: { id: '', seat: '', shift: '', validTill: '', feeDue: '' },
     attend: {},
-    reading: {},
-    noteView: { zoom: 100, mode: 'cols', night: false },
   };
 }
 
@@ -92,8 +90,6 @@ export function repairProfile(raw: unknown): Profile | null {
     weekly: obj(raw.weekly, {}),
     member: { ...base.member, ...obj(raw.member, {}) },
     attend: obj(raw.attend, {}),
-    reading: obj(raw.reading, {}),
-    noteView: { ...base.noteView, ...obj(raw.noteView, {}) },
   };
 }
 

@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { MotionConfig } from 'motion/react';
-import { BookOpen, CalendarClock, ChartNoAxesColumn, ClipboardCheck, Gamepad2, House, IdCard, Info, NotebookText, LibraryBig, ListTodo, Lock, Menu, Plus, Settings, Zap } from 'lucide-react';
-import { BRAND, STUDIO_PATH } from '@/lib/brand';
+import { BookOpen, ChartNoAxesColumn, ClipboardCheck, Gamepad2, House, IdCard, Info, LibraryBig, ListTodo, Lock, Menu, Plus, Settings, Zap } from 'lucide-react';
+import { BRAND } from '@/lib/brand';
 import { withBase } from '@/lib/base';
 import { PROFILE_COLORS, useHub, useT } from '@/lib/hub/store';
 import type { Lang } from '@/lib/hub/types';
@@ -21,19 +21,17 @@ import { getLang, setLang } from '@/lib/lang';
 import { Modal, ToastHost, toast } from './ui';
 
 const NAV = [
-  { href: '/home/', en: 'Home', hi: 'होम', icon: House, main: true },
-  { href: '/subjects/', en: 'Subjects', hi: 'विषय', icon: LibraryBig, main: true },
-  { href: '/practice/', en: 'Practice', hi: 'अभ्यास', icon: Gamepad2, main: true },
-  { href: '/todo/', en: 'To-Do', hi: 'टू-डू', icon: ListTodo, main: true },
-  { href: '/progress/', en: 'Progress', hi: 'प्रगति', icon: ChartNoAxesColumn, main: true },
-  { href: '/tests/', en: 'Test series', hi: 'टेस्ट सीरीज़', icon: ClipboardCheck, main: false },
-  { href: '/notes/', en: 'Hindi notes', hi: 'हिंदी नोट्स', icon: NotebookText, main: false },
-  { href: '/formulas/', en: 'Formulas', hi: 'सूत्र', icon: BookOpen, main: false },
-  { href: '/speed/', en: 'Speed maths', hi: 'स्पीड मैथ्स', icon: Zap, main: false },
-  { href: '/member/', en: 'My library card', hi: 'मेरा लाइब्रेरी कार्ड', icon: IdCard, main: false },
-  { href: STUDIO_PATH, en: 'Timetable Studio', hi: 'टाइमटेबल स्टूडियो', icon: CalendarClock, main: false },
-  { href: '/about/', en: 'About and privacy', hi: 'परिचय और गोपनीयता', icon: Info, main: false },
-  { href: '/settings/', en: 'Settings', hi: 'सेटिंग्स', icon: Settings, main: false },
+  { href: '/home', en: 'Home', hi: 'होम', icon: House, main: true },
+  { href: '/subjects', en: 'Subjects', hi: 'विषय', icon: LibraryBig, main: true },
+  { href: '/practice', en: 'Practice', hi: 'अभ्यास', icon: Gamepad2, main: true },
+  { href: '/todo', en: 'To-Do', hi: 'टू-डू', icon: ListTodo, main: true },
+  { href: '/progress', en: 'Progress', hi: 'प्रगति', icon: ChartNoAxesColumn, main: true },
+  { href: '/tests', en: 'Test series', hi: 'टेस्ट सीरीज़', icon: ClipboardCheck, main: false },
+  { href: '/formulas', en: 'Formulas', hi: 'सूत्र', icon: BookOpen, main: false },
+  { href: '/speed', en: 'Speed maths', hi: 'स्पीड मैथ्स', icon: Zap, main: false },
+  { href: '/member', en: 'My library card', hi: 'मेरा लाइब्रेरी कार्ड', icon: IdCard, main: false },
+  { href: '/about', en: 'About and privacy', hi: 'परिचय और गोपनीयता', icon: Info, main: false },
+  { href: '/settings', en: 'Settings', hi: 'सेटिंग्स', icon: Settings, main: false },
 ];
 
 export function HubShell({ children }: { children: ReactNode }) {
@@ -118,14 +116,14 @@ export function HubShell({ children }: { children: ReactNode }) {
   if (p.pin && !unlocked[p.id]) return <div className={cls}><ProfileGate /></div>;
   if (!p.settings.setup) return <div className={cls}><Setup /></div>;
 
-  const isOn = (href: string) => path === href || path === href.slice(0, -1);
+  const isOn = (href: string) => path === href || path === `${href}/`;
 
   return (
     <MotionConfig reducedMotion={p.settings.calm ? 'always' : 'user'}>
       <div className={cls}>
         {/* desktop sidebar */}
         <aside className="h-no-print fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-[var(--hl)] bg-[var(--hs)] p-4 lg:flex">
-          <Link href="/home/" className="mb-6 flex items-center gap-3">
+          <Link href="/home" className="mb-6 flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={BRAND.seal} alt={`${BRAND.name} seal`} width={44} height={44} />
             <div>
@@ -150,7 +148,7 @@ export function HubShell({ children }: { children: ReactNode }) {
 
         {/* mobile header */}
         <header className="h-no-print sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-[var(--hl)] bg-[var(--hb)]/90 px-4 py-2.5 backdrop-blur lg:hidden">
-          <Link href="/home/" className="flex items-center gap-2.5">
+          <Link href="/home" className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={BRAND.seal} alt={`${BRAND.name} seal`} width={38} height={38} />
             <span className="text-sm font-extrabold">Study Hub</span>

@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { CalendarClock, Check, ListTodo, Plus, Repeat, Timer, Trash2 } from 'lucide-react';
+import { Check, ListTodo, Plus, Repeat, Timer, Trash2 } from 'lucide-react';
 import { EXAMS, examOf } from '@/lib/hub/exams';
 import { addDays, dayKey, daysBetween } from '@/lib/hub/dates';
-import { SYLLABUS, TAGS, newTask, readTimetableBlocks } from '@/lib/hub/tasks';
+import { SYLLABUS, TAGS, newTask } from '@/lib/hub/tasks';
 import { startTimer } from '@/lib/hub/timer';
 import { useP, useT, useUp } from '@/lib/hub/store';
 import type { Task } from '@/lib/hub/types';
@@ -39,23 +39,6 @@ export default function TodoPage() {
     if (!title.trim()) return;
     up((d) => { d.tasks.unshift(newTask(title, { tag, pri, due, repeat })); });
     setTitle('');
-  };
-  const importBlocks = () => {
-    const blocks = readTimetableBlocks();
-    if (!blocks.length) {
-      toast(t('No timetable found in this browser. Make one in Timetable Studio first.', 'इस ब्राउज़र में कोई टाइमटेबल नहीं मिला। पहले टाइमटेबल स्टूडियो में बनाएँ।'));
-      return;
-    }
-    let added = 0;
-    up((d) => {
-      for (const b of blocks) {
-        const name = `${b.title} (${b.time})`;
-        if (d.tasks.some((x) => x.title === name && x.due === today)) continue;
-        d.tasks.push(newTask(name, { tag: 'other', due: today }));
-        added++;
-      }
-    });
-    toast(t(`${added} timetable blocks added to today`, `${added} टाइमटेबल ब्लॉक आज में जोड़े गए`));
   };
   const toggle = (id: string) =>
     up((d) => {
@@ -112,13 +95,10 @@ export default function TodoPage() {
             ))}
           </div>
 
-          {tab === 'today' && (
-            <button className="h-btn ghost sm mb-3" onClick={importBlocks}><CalendarClock size={15} /> {t("Import today's timetable", 'आज का टाइमटेबल लाएँ')}</button>
-          )}
 
           {(tab === 'today' || tab === 'upcoming' || tab === 'done') &&
             (lists[tab].length === 0 ? (
-              <Empty icon={<ListTodo size={24} />} title={tab === 'done' ? t('Nothing finished yet', 'अभी कुछ पूरा नहीं हुआ') : t('No tasks here', 'यहाँ कोई कार्य नहीं')} sub={tab === 'today' ? t('Add your first task above, or import your timetable.', 'ऊपर अपना पहला कार्य जोड़ें, या टाइमटेबल लाएँ।') : undefined} />
+              <Empty icon={<ListTodo size={24} />} title={tab === 'done' ? t('Nothing finished yet', 'अभी कुछ पूरा नहीं हुआ') : t('No tasks here', 'यहाँ कोई कार्य नहीं')} sub={tab === 'today' ? t('Add your first task above.', 'ऊपर अपना पहला कार्य जोड़ें।') : undefined} />
             ) : (
               <ul className="grid gap-2">
                 {lists[tab].map((x) => {

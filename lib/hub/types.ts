@@ -235,7 +235,4 @@ export interface Profile {
   member: Member;
   /** day → check-in time */
   attend: Record<string, string>;
-  /** notes reader: last page and pages seen, per note */
-  reading: Record<string, { page: number; seen: number[] }>;
-  noteView: { zoom: number; mode: 'cols' | 'page'; night: boolean };
 }

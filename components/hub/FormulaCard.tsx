@@ -83,7 +83,7 @@ export function FormulaCard({ f, defaultOpen = false }: { f: Formula; defaultOpe
             className="h-chip"
             onClick={() => {
               useIntent.setState({ chapter: f.ch });
-              router.push('/practice/');
+              router.push('/practice');
             }}
           >
             <Dumbbell size={15} /> {t('Practice', 'अभ्यास')}

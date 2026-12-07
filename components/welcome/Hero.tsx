@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useMemo, useRef, type PointerEvent as RPointerEvent } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-import { ArrowRight, BookOpen, ChevronDown, Clock, GraduationCap, Lightbulb, PenLine, Target, RotateCcw } from 'lucide-react';
+import { BookOpen, ChevronDown, Clock, GraduationCap, Lightbulb, LogIn, PenLine, Target } from 'lucide-react';
 import Link from 'next/link';
 import { useAppLang } from '@/components/LangDom';
 import { BRAND } from '@/lib/brand';
-import { useDocumentVisible, useFinePointer, type SavedProfile, relTime } from './hooks';
+import { useDocumentVisible, useFinePointer } from './hooks';
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const LIME = BRAND.colors.lime;
@@ -31,14 +31,12 @@ const PARTICLES = Array.from({ length: 16 }, (_, i) => {
 });
 
 interface Props {
-  saved: SavedProfile | null;
   sealRef: React.RefObject<HTMLDivElement | null>;
   leaving: boolean;
-  onCreate: () => void;
-  onContinue: () => void;
+  onLogin: () => void;
 }
 
-export function Hero({ saved, sealRef, leaving, onCreate, onContinue }: Props) {
+export function Hero({ sealRef, leaving, onLogin }: Props) {
   const reduce = useReducedMotion() ?? false;
   const fine = useFinePointer();
   const visible = useDocumentVisible();
@@ -210,27 +208,16 @@ export function Hero({ saved, sealRef, leaving, onCreate, onContinue }: Props) {
         ))}
       </h1>
       <motion.p {...fade(1.1)} className="mt-5 max-w-[560px] text-[16px] leading-relaxed text-white/70 sm:text-[18px]">
-        Build your personal study timetable in under a minute, then print it, stick it on your desk, and follow it every single day.
+        A calm, safe 24×7 self-study library. Log in to see your seat, fees and attendance, and practise every day in the free Study Hub.
       </motion.p>
 
       <motion.div {...fade(1.3)} className="mt-9 flex w-full max-w-[560px] flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
-        <button type="button" onClick={onCreate} className="l4s-cta group">
+        <button type="button" onClick={onLogin} className="l4s-cta group">
           <span className="l4s-cta-shimmer" aria-hidden />
-          <span className="relative">Create My Timetable</span>
-          <ArrowRight className="relative size-5 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2.25} aria-hidden />
+          <LogIn className="relative size-5" strokeWidth={2.25} aria-hidden />
+          <span className="relative">Student login</span>
         </button>
-        {saved ? (
-          <button type="button" onClick={onContinue} className="l4s-ghost">
-            <RotateCcw className="size-4" strokeWidth={2} aria-hidden />
-            <span className="flex flex-col items-start leading-tight">
-              <span>Continue my timetable</span>
-              <span className="text-[12px] font-normal text-white/55">
-                {saved.name} · last edited {relTime(saved.updatedAt)}
-              </span>
-            </span>
-          </button>
-        ) : null}
-        <Link href="/home/" className="l4s-ghost">
+        <Link href="/home" className="l4s-ghost">
           <GraduationCap className="size-4" strokeWidth={2} aria-hidden />
           <span className="flex flex-col items-start leading-tight">
             <span>Open Study Hub</span>
@@ -239,11 +226,11 @@ export function Hero({ saved, sealRef, leaving, onCreate, onContinue }: Props) {
         </Link>
       </motion.div>
       <motion.p {...fade(1.45)} className="mt-5 text-[13px] text-white/55">
-        Free · No login · Print-ready A4 PDF · Works on any phone
+        Open 24×7 · Fixed seats · Works on any phone
       </motion.p>
 
       <motion.a
-        href="#today"
+        href="#inside-title"
         aria-label="Scroll to explore"
         className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-white/45 hover:text-white/80"
         initial={{ opacity: 0 }}

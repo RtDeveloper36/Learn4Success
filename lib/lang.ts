@@ -1,4 +1,4 @@
-/** App language shared by the welcome page, Timetable Studio and the Study Hub. */
+/** App language shared by the welcome page, the Study Hub and the owner and student screens. */
 export type AppLang = 'en' | 'hi';
 export const LANG_KEY = 'l4s-lang';
 export const LANG_EVENT = 'l4s-lang-change';

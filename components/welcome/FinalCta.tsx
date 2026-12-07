@@ -1,9 +1,9 @@
 'use client';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 
-export function FinalCta({ onCreate }: { onCreate: () => void }) {
+export function FinalCta({ onLogin }: { onLogin: () => void }) {
   const reduce = useReducedMotion() ?? false;
   return (
     <section aria-labelledby="cta-title" className="relative isolate w-full overflow-hidden px-5 py-24 text-center sm:py-32">
@@ -11,12 +11,12 @@ export function FinalCta({ onCreate }: { onCreate: () => void }) {
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-px bg-[linear-gradient(90deg,transparent,rgba(154,255,1,0.4),transparent)]" />
       <motion.div initial={{ opacity: 0, y: reduce ? 0 : 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }} className="mx-auto flex max-w-[760px] flex-col items-center">
         <h2 id="cta-title" className="text-[32px] leading-[1.08] font-bold tracking-[-0.025em] text-balance sm:text-[48px]">
-          Your selection starts with today’s plan.
+          Your seat is waiting. Your selection starts today.
         </h2>
-        <button type="button" onClick={onCreate} className="l4s-cta group mt-9 w-full sm:w-auto">
+        <button type="button" onClick={onLogin} className="l4s-cta group mt-9 w-full sm:w-auto">
           <span className="l4s-cta-shimmer" aria-hidden />
-          <span className="relative">Create My Timetable</span>
-          <ArrowRight className="relative size-5 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2.25} aria-hidden />
+          <LogIn className="relative size-5" strokeWidth={2.25} aria-hidden />
+          <span className="relative">Student login</span>
         </button>
         <p lang="hi" className="mt-6 text-[20px] font-semibold text-[#9AFF01]" style={{ fontFamily: 'var(--font-devanagari), var(--font-ui)' }}>
           आज से शुरुआत करो।

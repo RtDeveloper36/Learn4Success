@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpen, Check, ClipboardCheck, NotebookText, Download, IdCard, CalendarClock, Flame, Layers, ListTodo, Megaphone, Puzzle, Target, Zap } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ClipboardCheck, Download, IdCard, Flame, Layers, ListTodo, Megaphone, Puzzle, Target, Zap } from 'lucide-react';
 import { CHAPTERS, FORMULAS } from '@/content/formulas';
 import { NOTICES } from '@/content/notices';
-import { BRAND, STUDIO_PATH } from '@/lib/brand';
+import { BRAND } from '@/lib/brand';
 import { dayKey, daysBetween, fmtClock } from '@/lib/hub/dates';
 import { SUBJECTS, examOf, subjectOf } from '@/lib/hub/exams';
 
@@ -56,13 +56,13 @@ export default function HomePage() {
   const weeklyDone = !!p.weekly[weekKey()];
   const plan = [
     { k: 'revise', done: due === 0 && p.mistakes.length === 0, title: due > 0 ? t(`Revise ${due} cards that are due`, `${due} बाकी कार्ड दोहराएँ`) : p.mistakes.length > 0 ? t(`Revise ${Math.min(15, p.mistakes.length)} questions from your error notebook`, `गलतियों की कॉपी से ${Math.min(15, p.mistakes.length)} प्रश्न दोहराएँ`) : t('Nothing to revise today', 'आज दोहराने को कुछ नहीं'), sub: t('Spaced revision keeps facts in memory', 'अंतराल रिवीज़न से तथ्य याद रहते हैं'), go: () => go(due > 0 ? 'hub' : 'errors') },
-    { k: 'weak', done: day.q >= goal, title: weakAny ? t(`Practise your weak topic: ${topicName(weakAny[0], false)}`, `कमज़ोर टॉपिक का अभ्यास: ${topicName(weakAny[0], true)}`) : t(`Practise: ${weak.c.en}`, `अभ्यास करें: ${weak.c.hi}`), sub: weakAny ? t(`Accuracy ${Math.round((weakAny[1].c / weakAny[1].q) * 100)}% · today ${day.q}/${goal} questions`, `शुद्धता ${Math.round((weakAny[1].c / weakAny[1].q) * 100)}% · आज ${day.q}/${goal} प्रश्न`) : t(`Today ${day.q}/${goal} questions`, `आज ${day.q}/${goal} प्रश्न`), go: () => { if (weakAny && !CHAPTERS.some((c) => c.id === weakAny[0])) { useIntent.setState({ subject: (weakAny[0].startsWith('w:') ? 'maths' : SUBJECT_IDS.includes(weakAny[0]) ? weakAny[0] : 'maths') as never }); router.push('/subjects/'); } else { useIntent.setState({ chapter: (weakAny ? weakAny[0] : weak.c.id) as never }); router.push('/practice/'); } } },
-    { k: 'daily', done: p.daily[today] !== undefined, title: t('Daily challenge: 5 questions', 'आज की चुनौती: 5 प्रश्न'), sub: p.daily[today] !== undefined ? t(`Done: ${p.daily[today]}/5`, `पूरा: ${p.daily[today]}/5`) : t('About 3 minutes', 'लगभग 3 मिनट'), go: () => router.push('/practice/') },
-    ...(weeklyDone ? [] : [{ k: 'weekly', done: false, title: t("This week's L4S test", 'इस हफ़्ते का L4S टेस्ट'), sub: t('Same paper for every L4S student', 'हर L4S विद्यार्थी के लिए एक ही पेपर'), go: () => router.push('/subjects/') }]),
+    { k: 'weak', done: day.q >= goal, title: weakAny ? t(`Practise your weak topic: ${topicName(weakAny[0], false)}`, `कमज़ोर टॉपिक का अभ्यास: ${topicName(weakAny[0], true)}`) : t(`Practise: ${weak.c.en}`, `अभ्यास करें: ${weak.c.hi}`), sub: weakAny ? t(`Accuracy ${Math.round((weakAny[1].c / weakAny[1].q) * 100)}% · today ${day.q}/${goal} questions`, `शुद्धता ${Math.round((weakAny[1].c / weakAny[1].q) * 100)}% · आज ${day.q}/${goal} प्रश्न`) : t(`Today ${day.q}/${goal} questions`, `आज ${day.q}/${goal} प्रश्न`), go: () => { if (weakAny && !CHAPTERS.some((c) => c.id === weakAny[0])) { useIntent.setState({ subject: (weakAny[0].startsWith('w:') ? 'maths' : SUBJECT_IDS.includes(weakAny[0]) ? weakAny[0] : 'maths') as never }); router.push('/subjects'); } else { useIntent.setState({ chapter: (weakAny ? weakAny[0] : weak.c.id) as never }); router.push('/practice'); } } },
+    { k: 'daily', done: p.daily[today] !== undefined, title: t('Daily challenge: 5 questions', 'आज की चुनौती: 5 प्रश्न'), sub: p.daily[today] !== undefined ? t(`Done: ${p.daily[today]}/5`, `पूरा: ${p.daily[today]}/5`) : t('About 3 minutes', 'लगभग 3 मिनट'), go: () => router.push('/practice') },
+    ...(weeklyDone ? [] : [{ k: 'weekly', done: false, title: t("This week's L4S test", 'इस हफ़्ते का L4S टेस्ट'), sub: t('Same paper for every L4S student', 'हर L4S विद्यार्थी के लिए एक ही पेपर'), go: () => router.push('/subjects') }]),
   ];
   const go = (view: string) => {
     useIntent.setState({ view });
-    router.push('/practice/');
+    router.push('/practice');
   };
 
   return (
@@ -96,15 +96,15 @@ export default function HomePage() {
           <Ring value={day.q / goal} size={60} stroke={7}><span className="text-sm"><CountUp value={day.q} /></span></Ring>
           <div><p className="text-sm font-bold">{t('Questions today', 'आज के प्रश्न')}</p><p className="h-sub text-xs">{t(`Goal ${goal}`, `लक्ष्य ${goal}`)} · {day.q ? Math.round((day.c / day.q) * 100) : 0}%</p></div>
         </div>
-        <Link href="/todo/" className="h-card flex items-center gap-3">
+        <Link href="/todo" className="h-card flex items-center gap-3">
           <Ring value={tasks.length ? tasksDone / tasks.length : 0} size={60} stroke={7}><span className="text-sm">{tasksDone}/{tasks.length}</span></Ring>
           <div><p className="text-sm font-bold">{t('Tasks today', 'आज के कार्य')}</p><p className="h-sub text-xs">{day.min} {t('min focused', 'मिनट फ़ोकस')}{p.timer.running ? ` · ${fmtClock(timeLeft(p))}` : ''}</p></div>
         </Link>
-        <button className="h-card flex items-center gap-3 text-left" onClick={() => router.push('/practice/')}>
+        <button className="h-card flex items-center gap-3 text-left" onClick={() => router.push('/practice')}>
           <div className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-full bg-[var(--acc-soft)] text-[var(--acc)]"><Layers size={24} /></div>
           <div><p className="text-sm font-bold"><CountUp value={due} /> {t('revisions due', 'रिवीज़न बाकी')}</p><p className="h-sub text-xs">{t('Flashcards, spaced revision', 'फ़्लैशकार्ड, अंतराल रिवीज़न')}</p></div>
         </button>
-        <Link href="/todo/" className="h-card flex items-center gap-3">
+        <Link href="/todo" className="h-card flex items-center gap-3">
           <div className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-full bg-[var(--acc-soft)] text-[var(--acc)]"><Target size={24} /></div>
           <div>{daysLeft !== null && daysLeft >= 0 ? (<><p className="text-sm font-bold"><CountUp value={daysLeft} /> {t('days left', 'दिन बाकी')}</p><p className="h-sub text-xs">{hi ? exam.hi : exam.en}</p></>) : (<><p className="text-sm font-bold">{t('Set exam date', 'परीक्षा तिथि चुनें')}</p><p className="h-sub text-xs">{t('Start your countdown', 'काउंटडाउन शुरू करें')}</p></>)}</div>
         </Link>
@@ -128,13 +128,13 @@ export default function HomePage() {
       </div>
 
       {feeSoon !== null && (
-        <Link href="/member/" className="h-card flex items-center gap-3" style={{ borderColor: 'var(--warn)' }} data-fee>
+        <Link href="/member" className="h-card flex items-center gap-3" style={{ borderColor: 'var(--warn)' }} data-fee>
           <IdCard size={22} style={{ color: 'var(--warn)' }} />
           <span className="flex-1 text-sm font-semibold">{feeSoon < 0 ? t(`Your library fee was due ${-feeSoon} days ago.`, `आपकी लाइब्रेरी फ़ीस ${-feeSoon} दिन पहले देय थी।`) : feeSoon === 0 ? t('Your library fee is due today.', 'आपकी लाइब्रेरी फ़ीस आज देय है।') : t(`Your library fee is due in ${feeSoon} days.`, `आपकी लाइब्रेरी फ़ीस ${feeSoon} दिन में देय है।`)}</span>
         </Link>
       )}
       {backupDue && (
-        <Link href="/settings/" className="h-card flex items-center gap-3" data-backup-reminder>
+        <Link href="/settings" className="h-card flex items-center gap-3" data-backup-reminder>
           <Download size={22} className="h-acc" />
           <span className="flex-1 text-sm font-semibold">{t('Your progress lives only on this device. Download a backup now (takes 5 seconds).', 'आपकी प्रगति केवल इसी डिवाइस पर है। अभी बैकअप डाउनलोड करें (5 सेकंड लगेंगे)।')}</span>
           <ArrowRight size={18} className="h-acc" />
@@ -144,14 +144,14 @@ export default function HomePage() {
       <div className="h-card">
         <div className="mb-3 flex items-center justify-between gap-2">
           <p className="min-w-0 truncate font-extrabold"><span className="h-label h-acc mr-2">{t('My exam', 'मेरी परीक्षा')}</span>{hi ? exam.hi : exam.en}</p>
-          <Link href="/subjects/" className="h-btn ghost sm shrink-0">{t('All subjects', 'सभी विषय')}</Link>
+          <Link href="/subjects" className="h-btn ghost sm shrink-0">{t('All subjects', 'सभी विषय')}</Link>
         </div>
         <div className="h-scroll flex gap-2">
           {exam.subjects.map((id) => {
             const sub = subjectOf(id)!;
             const st = p.chap[id];
             return (
-              <button key={id} className="h-card-2 flex min-w-28 shrink-0 flex-col items-center gap-1 text-center" onClick={() => { useIntent.setState({ subject: id }); router.push('/subjects/'); }}>
+              <button key={id} className="h-card-2 flex min-w-28 shrink-0 flex-col items-center gap-1 text-center" onClick={() => { useIntent.setState({ subject: id }); router.push('/subjects'); }}>
                 <span className="text-2xl" aria-hidden>{sub.emoji}</span>
                 <span className="text-xs font-bold leading-tight">{hi ? sub.hi : sub.en}</span>
                 <span className="h-sub text-[0.65rem]">{st ? `${Math.round((st.c / st.q) * 100)}%` : t('start', 'शुरू करें')}</span>
@@ -163,12 +163,11 @@ export default function HomePage() {
 
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         {[
-          { href: '/tests/', icon: ClipboardCheck, en: 'Test series', hi: 'टेस्ट सीरीज़' },
-          { href: '/notes/', icon: NotebookText, en: 'Hindi notes', hi: 'हिंदी नोट्स' },
-          { href: '/formulas/', icon: BookOpen, en: 'Formulas', hi: 'सूत्र' },
-          { href: '/practice/', icon: Puzzle, en: 'Quizzes', hi: 'क्विज़' },
-          { href: '/speed/', icon: Zap, en: 'Speed', hi: 'स्पीड' },
-          { href: STUDIO_PATH, icon: CalendarClock, en: 'Timetable', hi: 'टाइमटेबल' },
+          { href: '/tests', icon: ClipboardCheck, en: 'Test series', hi: 'टेस्ट सीरीज़' },
+          { href: '/formulas', icon: BookOpen, en: 'Formulas', hi: 'सूत्र' },
+          { href: '/practice', icon: Puzzle, en: 'Quizzes', hi: 'क्विज़' },
+          { href: '/speed', icon: Zap, en: 'Speed', hi: 'स्पीड' },
+          { href: '/todo', icon: ListTodo, en: 'To-do', hi: 'टू-डू' },
         ].map((x) => (
           <Link key={x.href} href={x.href} className="h-card flex flex-col items-center gap-1.5 px-2 py-3 text-center text-xs font-bold">
             <x.icon size={22} className="h-acc" /> {t(x.en, x.hi)}
@@ -177,7 +176,7 @@ export default function HomePage() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        <Link href="/formulas/" className="h-card block">
+        <Link href="/formulas" className="h-card block">
           <p className="h-label h-acc mb-1">{t('Formula of the day', 'आज का सूत्र')}</p>
           <p className="font-bold">{hi ? fotd.hi : fotd.en}</p>
           <p className="mt-1 text-xl text-[var(--acc)]"><Fx>{formulaText(fotd)}</Fx></p>
@@ -196,7 +195,7 @@ export default function HomePage() {
       </div>
 
       {tasks.length === 0 && (
-        <Link href="/todo/" className="h-card flex items-center gap-3">
+        <Link href="/todo" className="h-card flex items-center gap-3">
           <ListTodo size={22} className="h-acc" />
           <span className="flex-1 text-sm font-semibold">{t('No tasks for today yet. Plan your day in one minute.', 'आज के लिए अभी कोई कार्य नहीं। एक मिनट में दिन की योजना बनाएँ।')}</span>
           <ArrowRight size={18} className="h-acc" />

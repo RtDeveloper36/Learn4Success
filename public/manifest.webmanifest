@@ -1,14 +1,15 @@
 {
-  "name": "L4S Study Hub · Learn 4 Success Library",
-  "short_name": "L4S Study Hub",
-  "description": "Formulas, visual quizzes, speed maths and a study to-do list.",
-  "start_url": "./home/",
-  "scope": "./",
+  "name": "Learn 4 Success Library",
+  "short_name": "L4S Library",
+  "description": "Learn 4 Success 24×7 self-study library: seat, fees and attendance for students and the owner, plus the free Study Hub.",
+  "start_url": "/?source=app",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
   "icons": [
-    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

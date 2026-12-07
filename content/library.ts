@@ -45,7 +45,7 @@ export const LIBRARY = {
   stories: [
     { name: 'Sample Student 1', exam: 'SSC CGL', year: '2025', quote: ['The silent hall and a fixed seat changed my routine completely.', 'शांत हॉल और तय सीट ने मेरी दिनचर्या पूरी तरह बदल दी।'] as T, photo: '', sample: true },
     { name: 'Sample Student 2', exam: 'UP Police Constable', year: '2025', quote: ['I studied the night shift after work. It was always open.', 'मैं काम के बाद रात की शिफ़्ट में पढ़ता था। लाइब्रेरी हमेशा खुली मिली।'] as T, photo: '', sample: true },
-    { name: 'Sample Student 3', exam: 'RRB NTPC', year: '2025', quote: ['My printed timetable stayed on my desk for eight months.', 'मेरा छपा हुआ टाइमटेबल आठ महीने मेरी डेस्क पर लगा रहा।'] as T, photo: '', sample: true },
+    { name: 'Sample Student 3', exam: 'RRB NTPC', year: '2025', quote: ['Same seat, same hours, every day for eight months. That routine got me through.', 'आठ महीने रोज़ वही सीट, वही समय। इसी दिनचर्या ने मुझे पार लगाया।'] as T, photo: '', sample: true },
     { name: 'Sample Student 4', exam: 'SSC CHSL', year: '2024', quote: ['Daily speed-maths drills made calculation my strongest part.', 'रोज़ की स्पीड-मैथ्स ड्रिल से कैलकुलेशन मेरी सबसे बड़ी ताकत बन गई।'] as T, photo: '', sample: true },
     { name: 'Sample Student 5', exam: 'UPTET', year: '2025', quote: ['Ten focused hours a day became normal here.', 'यहाँ रोज़ दस घंटे की एकाग्र पढ़ाई सामान्य बात हो गई।'] as T, photo: '', sample: true },
     { name: 'Sample Student 6', exam: 'IBPS PO', year: '2024', quote: ['Wi-Fi for mock tests and no disturbance. Exactly what I needed.', 'मॉक टेस्ट के लिए वाई-फ़ाई और कोई व्यवधान नहीं। मुझे यही चाहिए था।'] as T, photo: '', sample: true },
@@ -58,14 +58,14 @@ export const LIBRARY = {
   ],
   plans: [
     { name: ['Morning shift', 'सुबह की शिफ़्ट'] as T, time: '6 AM – 2 PM', price: '₹600', per: ['per month', 'प्रति माह'] as T, points: [['Fixed seat', 'तय सीट'], ['Wi-Fi and charging', 'वाई-फ़ाई और चार्जिंग'], ['Free Study Hub app', 'निःशुल्क Study Hub ऐप']] as T[], best: false },
-    { name: ['Full day', 'पूरा दिन'] as T, time: '6 AM – 10 PM', price: '₹1,000', per: ['per month', 'प्रति माह'] as T, points: [['Fixed seat with locker', 'लॉकर के साथ तय सीट'], ['Wi-Fi and charging', 'वाई-फ़ाई और चार्जिंग'], ['Free printed timetable', 'निःशुल्क छपा टाइमटेबल']] as T[], best: true },
+    { name: ['Full day', 'पूरा दिन'] as T, time: '6 AM – 10 PM', price: '₹1,000', per: ['per month', 'प्रति माह'] as T, points: [['Fixed seat with locker', 'लॉकर के साथ तय सीट'], ['Wi-Fi and charging', 'वाई-फ़ाई और चार्जिंग'], ['Free Study Hub app', 'निःशुल्क Study Hub ऐप']] as T[], best: true },
     { name: ['24 × 7 pass', '24 × 7 पास'] as T, time: ['Any time, day or night', 'किसी भी समय, दिन हो या रात'] as T, price: '₹1,500', per: ['per month', 'प्रति माह'] as T, points: [['Reserved premium seat', 'आरक्षित प्रीमियम सीट'], ['Locker and night access', 'लॉकर और रात में प्रवेश'], ['Everything in Full day', 'पूरे दिन वाली सभी सुविधाएँ']] as T[], best: false },
   ],
   faq: [
     { q: ['Is the library really open 24 hours?', 'क्या लाइब्रेरी सच में 24 घंटे खुली रहती है?'] as T, a: ['Yes. Students with the 24×7 pass can come at any hour, every day of the year.', 'हाँ। 24×7 पास वाले विद्यार्थी साल के हर दिन, किसी भी समय आ सकते हैं।'] as T },
     { q: ['Can I see the library before joining?', 'क्या मैं जुड़ने से पहले लाइब्रेरी देख सकता हूँ?'] as T, a: ['Of course. Visit any time, or ask for a free one-day trial.', 'बिल्कुल। किसी भी समय आएँ, या एक दिन का निःशुल्क ट्रायल माँगें।'] as T },
     { q: ['Do I get the same seat every day?', 'क्या मुझे रोज़ वही सीट मिलेगी?'] as T, a: ['Yes. Your seat is fixed for the whole month.', 'हाँ। आपकी सीट पूरे महीने के लिए तय रहती है।'] as T },
-    { q: ['Are the timetable and Study Hub apps free?', 'क्या टाइमटेबल और Study Hub ऐप निःशुल्क हैं?'] as T, a: ['Yes, free for everyone, with no login. They also work without internet after the first visit.', 'हाँ, सबके लिए निःशुल्क, बिना लॉगिन। पहली बार खोलने के बाद ये बिना इंटरनेट भी चलते हैं।'] as T },
+    { q: ['Is the Study Hub app free?', 'क्या Study Hub ऐप निःशुल्क है?'] as T, a: ['Yes. Formulas, quizzes, speed maths and a to-do list, free for every student. It also works without internet after the first visit.', 'हाँ। सूत्र, क्विज़, स्पीड मैथ्स और टू-डू सूची, हर विद्यार्थी के लिए निःशुल्क। पहली बार खोलने के बाद यह बिना इंटरनेट भी चलता है।'] as T },
     { q: ['Is it safe for girls and for night study?', 'क्या यह लड़कियों और रात की पढ़ाई के लिए सुरक्षित है?'] as T, a: ['The hall is covered by CCTV and staff are present in every shift.', 'पूरे हॉल में CCTV है और हर शिफ़्ट में स्टाफ़ मौजूद रहता है।'] as T },
   ],
 };

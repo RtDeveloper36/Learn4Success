@@ -7,13 +7,14 @@ import { LANG_EVENT, LANG_KEY, getLang, setLang, type AppLang } from '@/lib/lang
 import { HUB_KEY } from '@/lib/hub/store';
 
 /**
- * Shows the welcome page and Timetable Studio in Hindi.
- * Those screens are written in English; when Hindi is chosen this component swaps every piece of
+ * Shows the welcome page in Hindi.
+ * That page is written in English; when Hindi is chosen this component swaps every piece of
  * on-screen text (and placeholders, tooltips, labels) for its Hindi line from content/hi-ui.ts.
- * Never touched: the L4S logo, the timetable poster (the student's own content) and anything typed by the student.
+ * Never touched: the L4S logo, anything typed by the user, and screens inside `.hub` or `[data-no-i18n]`,
+ * which carry their own English and Hindi text (Study Hub, login, owner and student screens).
  */
 const ATTRS = ['placeholder', 'title', 'aria-label'] as const;
-const SKIP = '.poster, .hub, [data-no-i18n], script, style, textarea, [contenteditable="true"]';
+const SKIP = '.hub, [data-no-i18n], script, style, textarea, [contenteditable="true"]';
 const originals = new Map<Text, string>();
 const originalAttrs = new Map<Element, Record<string, string>>();
 
@@ -106,10 +107,9 @@ export function LangDom() {
     };
   }, [lang]);
 
-  // The Study Hub has its own language switch in its header and settings.
-  const inHub = /^\/(home|subjects|formulas|practice|speed|todo|progress|settings|member|about|tests|notes)\/?$/.test(path ?? '');
-  if (inHub) return null;
-  const studio = (path ?? '').startsWith('/studio');
+  // The Study Hub and the owner and student apps have their own language switch in their header.
+  const ownSwitch = /^\/(home|subjects|formulas|practice|speed|todo|progress|settings|member|about|tests)\/?$/.test(path ?? '') || /^\/(owner|me)(\/|$)/.test(path ?? '');
+  if (ownSwitch) return null;
 
   const choose = (l: AppLang) => {
     setLang(l);
@@ -127,7 +127,7 @@ export function LangDom() {
   };
 
   return (
-    <div data-no-i18n className={`fixed z-[80] flex overflow-hidden rounded-full border border-white/20 bg-black/80 text-[12px] font-bold text-white shadow-lg backdrop-blur print:hidden ${studio ? 'bottom-20 left-3 lg:bottom-3 lg:left-auto lg:right-3' : 'right-3 top-3'}`} role="group" aria-label="Language / भाषा">
+    <div data-no-i18n className={`fixed z-[80] flex overflow-hidden rounded-full border border-white/20 bg-black/80 text-[12px] font-bold text-white shadow-lg backdrop-blur print:hidden right-3 top-3`} role="group" aria-label="Language / भाषा">
       {(['en', 'hi'] as AppLang[]).map((l) => (
         <button key={l} type="button" onClick={() => choose(l)} aria-pressed={lang === l} className="px-3 py-1.5" style={lang === l ? { background: '#9AFF01', color: '#0a0a0a' } : undefined}>
           {l === 'en' ? 'EN' : 'हिन्दी'}

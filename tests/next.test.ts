@@ -137,7 +137,6 @@ describe('analysis, error notebook, streak, weekly test', () => {
 
 import { readFileSync, existsSync } from 'node:fs';
 import { TEST_PACKS } from '../content/tests-data';
-import { NOTES } from '../content/notes-data';
 import { buildPackSession, toQuestion, type PackData } from '../lib/hub/tests';
 import { isRight, scoreOf } from '../lib/hub/quiz';
 
@@ -183,12 +182,3 @@ describe('test series', () => {
   });
 });
 
-describe('notes', () => {
-  it('every page piece and PDF exists', () => {
-    expect(NOTES).toHaveLength(11);
-    for (const n of NOTES) {
-      expect(existsSync(`public/notes/pdf/${n.pdf}`)).toBe(true);
-      n.pages.forEach((pg, i) => pg.p.forEach((_, k) => expect(existsSync(`public/notes/${n.id}/${i + 1}-${k + 1}.webp`)).toBe(true)));
-    }
-  });
-});

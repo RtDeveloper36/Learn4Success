@@ -5,13 +5,11 @@
 
 import { withBase } from './base';
 
-export type PosterLogoPosition = 'top-right' | 'top-left' | 'top-center';
-
 export interface BrandConfig {
   name: string;
   shortName: string;
   tagline: string;
-  /** primary logo: circular seal, transparent outside the circle */
+  /** primary logo: circular seal, transparent outside the circle (welcome page, login, receipts, QR posters) */
   seal: string;
   /** original L4S logo (lime + white) — always shown on a dark background */
   logo: string;
@@ -20,14 +18,6 @@ export interface BrandConfig {
   address: string;
   /** optional; same rule */
   phone: string;
-  posterLogo: {
-    enabled: boolean;
-    /** true = students cannot hide, move or resize the library logo (not even via JSON / share links) */
-    locked: boolean;
-    /** diameter in the 794px poster coordinate system (≈ 27.5mm on A4) */
-    sizePx: number;
-    position: PosterLogoPosition;
-  };
   quotes: string[];
 }
 
@@ -40,14 +30,8 @@ export const BRAND: BrandConfig = {
   colors: { lime: '#9AFF01', limeDeep: '#5C9A00', ink: '#0A0A0A', white: '#FFFFFF' },
   address: '',
   phone: '',
-  posterLogo: {
-    enabled: true,
-    locked: true,
-    sizePx: 104,
-    position: 'top-right',
-  },
   quotes: [
-    'A timetable turns ‘someday’ into today.',
+    'A fixed seat and a fixed time turn ‘someday’ into today.',
     'Small hours, done daily, become big results.',
     'Discipline is choosing what you want most over what you want now.',
     'You don’t need more time. You need a plan for the time you have.',
@@ -62,7 +46,7 @@ export const BRAND: BrandConfig = {
   ],
 };
 
-/** Exams shown in the welcome-page marquee (chips open /studio/?exam=<name>). */
+/** Exams shown in the welcome-page marquee. */
 export const MARQUEE_EXAMS = [
   'SSC CGL',
   'IBPS PO',
@@ -80,5 +64,3 @@ export const MARQUEE_EXAMS = [
   'UGC NET',
 ];
 
-/** Route of the editor. Use as-is with router.push / <Link>; wrap in withBase() for plain URLs. */
-export const STUDIO_PATH = '/studio/';

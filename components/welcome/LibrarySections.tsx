@@ -347,7 +347,7 @@ export function TryIt() {
               <p className="text-[14px] leading-relaxed text-white/75"><span className="font-bold" style={{ color: pick === q.ans ? '#9AFF01' : '#fca5a5' }}>{pick === q.ans ? L(['Correct!', 'सही!']) : L(['Not quite.', 'गलत।'])}</span> {lang === 'hi' ? q.exHi : q.exEn}</p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <button type="button" className="l4s-ghost" onClick={() => { setSeed(newSeed()); setPick(null); }}>{L(['Another question', 'एक और प्रश्न'])}</button>
-                <Link href="/home/" className="l4s-cta !min-h-[46px] !px-5 !text-[15px]">{L(['Open Study Hub', 'स्टडी हब खोलें'])}</Link>
+                <Link href="/home" className="l4s-cta !min-h-[46px] !px-5 !text-[15px]">{L(['Open Study Hub', 'स्टडी हब खोलें'])}</Link>
               </div>
             </motion.div>
           ) : null}

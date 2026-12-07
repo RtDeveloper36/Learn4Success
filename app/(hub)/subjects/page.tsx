@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, BookOpen, ChevronRight, ClipboardCheck, NotebookText, Footprints, Layers, ListOrdered, Play, Shuffle, SquareStack, Timer, Zap } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronRight, ClipboardCheck, Footprints, Layers, ListOrdered, Play, Shuffle, SquareStack, Timer, Zap } from 'lucide-react';
 import { SET_BY_ID, setsOf, type FactSet, type OrderSet, type PairSet, type SubjectId } from '@/content/sets';
 import { fmtNum } from '@/lib/hub/expr';
 import { weekKey } from '@/lib/hub/dates';
@@ -144,9 +144,9 @@ export default function SubjectsPage() {
         <div>
           {header}
           <div className="grid gap-3 sm:grid-cols-3">
-            <Link href="/formulas/" className="h-card flex items-center gap-3"><BookOpen size={22} className="h-acc" /><span><span className="block font-bold">{t('Formula library', 'सूत्र लाइब्रेरी')}</span><span className="h-sub text-xs">{t('Geometry, mensuration, trigonometry, algebra', 'ज्यामिति, क्षेत्रमिति, त्रिकोणमिति, बीजगणित')}</span></span></Link>
-            <Link href="/practice/" className="h-card flex items-center gap-3"><Play size={22} className="h-acc" /><span><span className="block font-bold">{t('Quizzes and Formula Builder', 'क्विज़ और फ़ॉर्मूला बिल्डर')}</span><span className="h-sub text-xs">{t('Visual games and mock tests', 'विज़ुअल खेल और मॉक टेस्ट')}</span></span></Link>
-            <Link href="/speed/" className="h-card flex items-center gap-3"><Zap size={22} className="h-acc" /><span><span className="block font-bold">{t('Speed maths', 'स्पीड मैथ्स')}</span><span className="h-sub text-xs">{t('Squares, cubes, tables', 'वर्ग, घन, पहाड़े')}</span></span></Link>
+            <Link href="/formulas" className="h-card flex items-center gap-3"><BookOpen size={22} className="h-acc" /><span><span className="block font-bold">{t('Formula library', 'सूत्र लाइब्रेरी')}</span><span className="h-sub text-xs">{t('Geometry, mensuration, trigonometry, algebra', 'ज्यामिति, क्षेत्रमिति, त्रिकोणमिति, बीजगणित')}</span></span></Link>
+            <Link href="/practice" className="h-card flex items-center gap-3"><Play size={22} className="h-acc" /><span><span className="block font-bold">{t('Quizzes and Formula Builder', 'क्विज़ और फ़ॉर्मूला बिल्डर')}</span><span className="h-sub text-xs">{t('Visual games and mock tests', 'विज़ुअल खेल और मॉक टेस्ट')}</span></span></Link>
+            <Link href="/speed" className="h-card flex items-center gap-3"><Zap size={22} className="h-acc" /><span><span className="block font-bold">{t('Speed maths', 'स्पीड मैथ्स')}</span><span className="h-sub text-xs">{t('Squares, cubes, tables', 'वर्ग, घन, पहाड़े')}</span></span></Link>
           </div>
 
           <p className="h-label mb-2 mt-5">{t('Word problems (exam style)', 'शब्द समस्याएँ (परीक्षा शैली)')}</p>
@@ -202,8 +202,7 @@ export default function SubjectsPage() {
     return (
       <div>
         {header}
-        {view.id === 'hindi' && <Link href="/notes/" className="h-card mb-3 flex items-center gap-3" style={{ borderColor: 'var(--acc)' }} data-notes-link><NotebookText size={22} className="h-acc" /><span className="flex-1"><span className="block font-extrabold">{t('Hindi grammar notes', 'हिंदी व्याकरण नोट्स')}</span><span className="h-sub text-xs">{t('11 topics: sandhi, samas, muhavre, vartani and more. Big text and PDF download.', '11 टॉपिक: संधि, समास, मुहावरे, वर्तनी और भी। बड़े अक्षर और PDF डाउनलोड।')}</span></span><ChevronRight size={18} /></Link>}
-        {view.id === 'physics' && <Link href="/formulas/" className="h-card mb-3 flex items-center gap-3"><BookOpen size={22} className="h-acc" /><span className="flex-1 font-bold">{t('Physics formulas (in the formula library)', 'भौतिकी के सूत्र (सूत्र लाइब्रेरी में)')}</span><ChevronRight size={18} /></Link>}
+        {view.id === 'physics' && <Link href="/formulas" className="h-card mb-3 flex items-center gap-3"><BookOpen size={22} className="h-acc" /><span className="flex-1 font-bold">{t('Physics formulas (in the formula library)', 'भौतिकी के सूत्र (सूत्र लाइब्रेरी में)')}</span><ChevronRight size={18} /></Link>}
         <button className="h-card mb-3 flex w-full items-center gap-3 text-left" style={{ borderColor: 'var(--acc)' }} onClick={() => startQuiz('subject', [sub.en, sub.hi], buildSetQuiz(sets, 15, newSeed()), view)} data-subject-quiz>
           <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--acc)] text-[var(--acc-ink)]"><Shuffle size={22} /></div>
           <span className="flex-1"><span className="block font-extrabold">{t('Mixed quiz: 15 questions', 'मिश्रित क्विज़: 15 प्रश्न')}</span><span className="h-sub text-xs">{t('From every topic of this subject', 'इस विषय के हर टॉपिक से')}</span></span>
@@ -271,10 +270,10 @@ export default function SubjectsPage() {
       <div className="h-card mb-4 flex flex-wrap items-center gap-3" data-weekly>
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--acc)] text-xl text-[var(--acc-ink)]">🏆</span>
         <span className="min-w-0 flex-1"><span className="block font-extrabold">{t("This week's L4S test", 'इस हफ़्ते का L4S टेस्ट')}</span><span className="h-sub text-xs">{weekly ? t(`Done: ${weekly.marks}/${weekly.outOf}. New test on Monday.`, `पूरा: ${weekly.marks}/${weekly.outOf}। नया टेस्ट सोमवार को।`) : t('Same paper for every L4S student this week. One attempt.', 'इस हफ़्ते हर L4S विद्यार्थी के लिए एक ही पेपर। एक प्रयास।')}</span></span>
-        {weekly ? <Link href="/member/" className="h-btn ghost sm">{t('Send score', 'स्कोर भेजें')}</Link> : <button className="h-btn sm" onClick={startWeekly} data-weekly-start>{t('Start', 'शुरू करें')}</button>}
+        {weekly ? <Link href="/member" className="h-btn ghost sm">{t('Send score', 'स्कोर भेजें')}</Link> : <button className="h-btn sm" onClick={startWeekly} data-weekly-start>{t('Start', 'शुरू करें')}</button>}
       </div>
 
-      <Link href="/tests/" className="h-card mb-4 flex items-center gap-3" data-tests-link>
+      <Link href="/tests" className="h-card mb-4 flex items-center gap-3" data-tests-link>
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--acc-soft)] text-[var(--acc)]"><ClipboardCheck size={22} /></span>
         <span className="min-w-0 flex-1"><span className="block font-extrabold">{t('Test series', 'टेस्ट सीरीज़')}</span><span className="h-sub text-xs">{t('SSC CGL PYQ, reasoning, GK marathon and SSC JE 2025 papers', 'SSC CGL PYQ, रीज़निंग, जीके मैराथन और SSC JE 2025 के पेपर')}</span></span>
         <ChevronRight size={18} className="text-[var(--ht2)]" />

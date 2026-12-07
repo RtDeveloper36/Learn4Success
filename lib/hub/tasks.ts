@@ -45,20 +45,6 @@ export function rollTasks(p: Profile, today = dayKey()) {
   p.lastCarry = today;
 }
 
-/** Study blocks of the active timetable from Timetable Studio (saved in this browser). */
-export function readTimetableBlocks(): { title: string; time: string }[] {
-  try {
-    const raw = JSON.parse(localStorage.getItem('timetable-studio:v1') ?? 'null');
-    const st = raw?.state;
-    const project = st?.projects?.find((x: { id: string }) => x.id === st.activeId) ?? st?.projects?.[0];
-    return (project?.slots ?? [])
-      .filter((s: { kind: string; hidden?: boolean }) => s.kind === 'study' && !s.hidden)
-      .map((s: { title: string; start: string; end: string }) => ({ title: s.title, time: `${s.start}–${s.end}` }));
-  } catch {
-    return [];
-  }
-}
-
 export const SYLLABUS: { id: string; en: string; hi: string }[] = [
   { id: 'number', en: 'Number system, LCM & HCF', hi: 'संख्या पद्धति, LCM और HCF' },
   { id: 'simpl', en: 'Simplification, surds & indices', hi: 'सरलीकरण, करणी और घातांक' },
